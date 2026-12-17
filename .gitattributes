@@ -6,3 +6,8 @@ results/** -text
 *.svg text eol=lf
 *.csv whitespace=cr-at-eol
 *.html whitespace=cr-at-eol
+
+deepseek-flash/experiments/** -text
+deepseek-flash/protocol/** -text
+deepseek-flash/results/** -text
+deepseek-flash/client/** -text
