@@ -1,0 +1,1 @@
+cd /workspace && python -u src/submit_r10.py --out-dir /out --bench

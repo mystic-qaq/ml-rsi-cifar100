@@ -1,0 +1,15 @@
+{
+  "kind": "logit_ensemble_equal_weights",
+  "members": [
+    "r4.ts",
+    "r3.ts"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "size_mb": 57.31,
+  "export_max_diff": 0.0,
+  "export_seconds": 2.1,
+  "internal_val_error": "RuntimeError('The following operation failed in the TorchScript interpreter.\\nTraceback of TorchScript, serialized code (most recent call last):\\n  File \"code/__torch__/model/___torch_mangle_150.py\", line 6, in forward\\n  def forward(self: __torch__.model.___torch_mangle_150.NormalizedExport,\\n    x: Tensor) -> Tensor:\\n    input = torch.div(torch.sub(x, CONSTANTS.c0), CONSTANTS.c1)\\n                      ~~~~~~~~~ <--- HERE\\n    input0 = torch._convolution(input, CONSTANTS.c2, CONSTANTS.c3, [1, 1], [1, 1], [1, 1], False, [0, 0], 1, False, False, True, True)\\n    input1 = torch.relu_(input0)\\n\\nTraceback of TorchScript, original code (most recent call last):\\n/workspace/src/model.py(123): forward\\n/opt/env/lib/python3.12/site-packages/torch/nn/modules/module.py(1768): _slow_forward\\n/opt/env/lib/python3.12/site-packages/torch/nn/modules/module.py(1789): _call_impl\\n/opt/env/lib/python3.12/site-packages/torch/nn/modules/module.py(1778): _wrapped_call_impl\\n/opt/env/lib/python3.12/site-packages/torch/jit/_trace.py(1216): trace_module\\n/opt/env/lib/python3.12/site-packages/torch/jit/_trace.py(707): _trace_impl\\n/opt/env/lib/python3.12/site-packages/torch/jit/_trace.py(1022): trace\\n/workspace/src/model.py(132): export_torchscript\\n/workspace/src/train.py(244): main\\n/workspace/src/train.py(291): <module>\\nRuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!\\n')"
+}

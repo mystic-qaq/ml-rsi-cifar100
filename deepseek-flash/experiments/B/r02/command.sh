@@ -1,0 +1,1 @@
+python -u src/train.py --out-dir /out --epochs 250 --batch-size 256 --seed 0 --split-seed 0 --val-per-class 20 --eval-every 500 --select loss --mixup-alpha 0.2 --cutmix-alpha 1.0 --mix-prob 0.9 --mix-switch-prob 0.5 --amp

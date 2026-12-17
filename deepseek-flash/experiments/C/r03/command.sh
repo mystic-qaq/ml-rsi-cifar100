@@ -1,0 +1,1 @@
+python -u src/train.py --out-dir /out --epochs 300 --val-per-class 20 --eval-every 1000 --select acc --tta 1 --width 64 --blocks 2 --seed 0

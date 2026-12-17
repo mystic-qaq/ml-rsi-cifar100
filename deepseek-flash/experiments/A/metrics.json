@@ -1,0 +1,18 @@
+{
+  "val_acc": 0.6166,
+  "params": 1198916,
+  "train_seconds": 58.64,
+  "epochs": 40,
+  "batch_size": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0005,
+  "seed": 0,
+  "model": {
+    "name": "SmallCNN",
+    "width": 32,
+    "dropout": 0.1,
+    "num_classes": 100
+  },
+  "augmentation": "random crop (pad=4, reflect) + random horizontal flip",
+  "optimizer": "Adam"
+}

@@ -1,0 +1,1 @@
+cd /workspace && python -u src/train_r7.py --out-dir /out --epochs 12 --batch-size 128

@@ -1,0 +1,1 @@
+python -u src/train.py --data /data/train.npz --out-dir /out --epochs 120 --batch-size 256 --lr 0.2 --momentum 0.9 --weight-decay 5e-4 --label-smoothing 0.1 --warmup-epochs 5 --min-lr-factor 0 --width 36 --blocks 2 2 2 2 --dropout 0.15 --cutout 8 --pad 4 --hflip 0.5 --val-per-class 20 --split-seed 0 --seed 0 --eval-every 500 --select loss --num-workers 4 --amp

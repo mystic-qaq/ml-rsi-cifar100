@@ -1,0 +1,82 @@
+{
+  "epochs": 1,
+  "internal_checks": 1,
+  "selected_step": 0,
+  "selected_epoch": 0,
+  "round": 10,
+  "no_new_training": true,
+  "baseline_r9_internal_acc": 0.8195,
+  "selected_config": {
+    "frac": 0.15,
+    "thr": 0.838038444519043,
+    "actual_frac": 0.15,
+    "wa": 0.15,
+    "wb": 0.0,
+    "acc": 0.8225,
+    "projected_10k_s": 242.8
+  },
+  "selected_internal_acc": 0.8225,
+  "grid_top": [
+    {
+      "frac": 0.15,
+      "thr": 0.838038444519043,
+      "actual_frac": 0.15,
+      "wa": 0.15,
+      "wb": 0.0,
+      "acc": 0.8225,
+      "projected_10k_s": 242.8
+    },
+    {
+      "frac": 0.25,
+      "thr": 1.5456068515777588,
+      "actual_frac": 0.25,
+      "wa": 0.15,
+      "wb": 0.0,
+      "acc": 0.8225,
+      "projected_10k_s": 250.8
+    },
+    {
+      "frac": 0.35,
+      "thr": 2.39072847366333,
+      "actual_frac": 0.35,
+      "wa": 0.15,
+      "wb": 0.0,
+      "acc": 0.8225,
+      "projected_10k_s": 258.7
+    },
+    {
+      "frac": 0.15,
+      "thr": 0.838038444519043,
+      "actual_frac": 0.15,
+      "wa": 0.3,
+      "wb": 0.0,
+      "acc": 0.8215,
+      "projected_10k_s": 242.8
+    },
+    {
+      "frac": 0.25,
+      "thr": 1.5456068515777588,
+      "actual_frac": 0.25,
+      "wa": 0.3,
+      "wb": 0.0,
+      "acc": 0.8205,
+      "projected_10k_s": 250.8
+    },
+    {
+      "frac": 0.35,
+      "thr": 2.39072847366333,
+      "actual_frac": 0.35,
+      "wa": 0.3,
+      "wb": 0.0,
+      "acc": 0.8205,
+      "projected_10k_s": 258.7
+    }
+  ],
+  "expected_projected_10k_cpu_s": 242.8,
+  "export_mode": "trace+freeze",
+  "export_max_diff": 0.0,
+  "fallback_fixed_blend": false,
+  "size_mb": 85.81,
+  "cpu_seconds_r10": 16.8,
+  "candidate": "confidence-gated selective ensemble of R9 with R4/R3 auxiliaries"
+}

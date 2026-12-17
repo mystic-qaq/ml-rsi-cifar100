@@ -1,0 +1,1 @@
+python -u src/train.py --out-dir /out --epochs 500 --val-per-class 20 --split-seed 0 --seed 0 --eval-every 500 --select loss --amp

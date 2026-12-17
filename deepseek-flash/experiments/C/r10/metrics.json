@@ -1,0 +1,48 @@
+{
+  "epochs": 1,
+  "training_epochs": 0,
+  "optimizer_steps": 0,
+  "internal_checks": 11,
+  "selected_step": 0,
+  "selected_epoch": 0,
+  "candidate": "equal-weight logit ensemble r4+r5+r6 with fixed horizontal-flip TTA per member (6 base forwards/image)",
+  "members": [
+    "r4",
+    "r5",
+    "r6"
+  ],
+  "params_per_member": 11396372,
+  "total_params": 34189116,
+  "model_bytes": 137375590,
+  "model_mib": 131.01,
+  "export_mode": "trace_flip_tta_ensemble",
+  "internal_val": {
+    "r4_base": 0.809,
+    "r4_tta": 0.816,
+    "r5_base": 0.7995,
+    "r5_tta": 0.8025,
+    "r6_base": 0.808,
+    "r6_tta": 0.8135,
+    "ens3_base": 0.832,
+    "ens3_tta": 0.832,
+    "ens2_r4_r5_base": 0.8215,
+    "ens2_r4_r6_base": 0.821,
+    "ens2_r5_r6_base": 0.8245
+  },
+  "deployed_rule": "fixed in advance: export flip-TTA r4+r5+r6 logit ensemble regardless of internal diagnostics",
+  "script_equiv_maxdiff": 0.0,
+  "dynamic_batch_maxdiff": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "8": 0.0,
+    "17": 0.0
+  },
+  "bench": {
+    "n": 256,
+    "seconds": 14.343,
+    "est_10k_s": 560.3,
+    "threads": 4
+  },
+  "elapsed_s": 38.6
+}

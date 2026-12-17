@@ -1,0 +1,1 @@
+python -u src/soup.py --out-dir /out

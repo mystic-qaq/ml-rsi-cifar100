@@ -1,0 +1,22 @@
+{
+  "epochs": 1,
+  "optimizer_steps": 0,
+  "internal_checks": 0,
+  "selected_step": 0,
+  "selected_epoch": 0,
+  "candidate": "equal-weight logit ensemble r4+r5+r6, base forward (no flip TTA), 3 forwards per image",
+  "members": [
+    "r4",
+    "r5",
+    "r6"
+  ],
+  "params_per_member": 11396372,
+  "model_bytes": 137344236,
+  "model_mib": 130.98,
+  "export_mode": "trace",
+  "internal_val": {},
+  "deployed_rule": "fixed in advance: export ens3 base regardless of internal diagnostics",
+  "script_equiv_maxdiff": 0.0,
+  "orig_member_maxdiff": 5.960464477539063e-08,
+  "elapsed_s": 10.9
+}

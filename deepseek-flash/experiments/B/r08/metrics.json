@@ -1,0 +1,43 @@
+{
+  "epochs": 350,
+  "total_steps": 58800,
+  "steps_per_epoch": 168,
+  "internal_checks": 118,
+  "selected_step": 57500,
+  "selected_epoch": 343,
+  "selected_time_s": 2154.8,
+  "val_loss": 0.90736,
+  "val_acc": 0.806,
+  "ts_val_acc": 0.8065,
+  "params": 8732672,
+  "train_n": 43000,
+  "val_n": 2000,
+  "seconds": 2231.7,
+  "mixup_alpha": 0.2,
+  "cutmix_alpha": 1.0,
+  "mix_prob": 0.9,
+  "mix_switch_prob": 0.5,
+  "round": 8,
+  "train_seconds": 2246.3,
+  "width": 56,
+  "seed": 2,
+  "split_seed": 1,
+  "internal_val": {
+    "n": 2000,
+    "val_ids_source": "/out/_r8_work/val_ids.json",
+    "note": "split-seed1 holdout: clean for member B, member A saw these images during training; internal numbers are optimistic and not used for selection",
+    "member_a_plain_acc": 0.989,
+    "member_a_flip_tta_acc": 0.989,
+    "member_b_plain_acc": 0.8065,
+    "member_b_flip_tta_acc": 0.815,
+    "ensemble_plain_acc": 0.976,
+    "ensemble_flip_tta_acc": 0.981
+  },
+  "export_kind": "flip_tta_equal_logit_ensemble_r4_w56",
+  "export_formula": "0.25*(A(x)+A(flip(x))+B(x)+B(flip(x)))",
+  "export": {
+    "mode": "trace+freeze",
+    "size_mb": 80.5,
+    "export_max_diff": 0.0
+  }
+}

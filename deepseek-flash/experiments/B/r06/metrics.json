@@ -1,0 +1,40 @@
+{
+  "round": 6,
+  "kind": "flip_tta_equal_logit_ensemble",
+  "members": [
+    {
+      "path": "runs/r4/model.ts",
+      "weight": 0.5
+    },
+    {
+      "path": "runs/r3/model.ts",
+      "weight": 0.5
+    }
+  ],
+  "tta": "per-member original+horizontal-flip logit mean, then 0.5/0.5 member average",
+  "epochs": 1,
+  "internal_checks": 0,
+  "selected_step": 0,
+  "selected_epoch": 0,
+  "export": {
+    "mode": "freeze",
+    "export_max_diff": 0.0,
+    "batch_max_diff": {
+      "1": 0.0,
+      "7": 0.0
+    },
+    "size_mb": 60.1
+  },
+  "export_seconds": 1.58,
+  "threads": 4,
+  "internal_val": {
+    "n": 2000,
+    "member_a_plain_acc": 0.7975,
+    "member_a_flip_tta_acc": 0.807,
+    "member_b_plain_acc": 0.7755,
+    "member_b_flip_tta_acc": 0.788,
+    "ensemble_plain_acc": 0.8065,
+    "ensemble_flip_tta_acc": 0.8115,
+    "export_vs_logical_max_diff": 0.0
+  }
+}

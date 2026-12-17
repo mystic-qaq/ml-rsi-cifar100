@@ -1,0 +1,120 @@
+{
+  "epochs": 1,
+  "training_epochs": 0,
+  "internal_checks": 4,
+  "optimizer_steps": 0,
+  "selected_step": 0,
+  "selected_epoch": 0,
+  "deployed": "equal_weight_state_dict_soup_r4_r5_r6",
+  "components": [
+    "r4",
+    "r5",
+    "r6"
+  ],
+  "val_n": 2000,
+  "val_ids_file": "runs/r4/val_ids.json",
+  "internal_acc": {
+    "r4": 0.816,
+    "r5": 0.8025,
+    "r6": 0.8135,
+    "soup": 0.01,
+    "logits_ensemble_diag_only": 0.827
+  },
+  "soup_vs_r4": {
+    "n": 2000,
+    "cand_acc": 0.01,
+    "ref_acc": 0.816,
+    "acc_diff_pp": -80.60000000000001,
+    "paired_se_pp": 0.8956679689233493,
+    "ci95_pp": [
+      -82.35550921908977,
+      -78.84449078091023
+    ],
+    "candidate_only": 4,
+    "reference_only": 1616,
+    "mcnemar_z": 40.05046199699623,
+    "mcnemar_p_two_sided": 0.0
+  },
+  "soup_vs_r5": {
+    "n": 2000,
+    "cand_acc": 0.01,
+    "ref_acc": 0.8025,
+    "acc_diff_pp": -79.25,
+    "paired_se_pp": 0.9206750628129571,
+    "ci95_pp": [
+      -81.0545231231134,
+      -77.4454768768866
+    ],
+    "candidate_only": 5,
+    "reference_only": 1590,
+    "mcnemar_z": 39.687059552513645,
+    "mcnemar_p_two_sided": 0.0
+  },
+  "soup_vs_r6": {
+    "n": 2000,
+    "cand_acc": 0.01,
+    "ref_acc": 0.8135,
+    "acc_diff_pp": -80.35,
+    "paired_se_pp": 0.9054549543390706,
+    "ci95_pp": [
+      -82.12469171050458,
+      -78.57530828949541
+    ],
+    "candidate_only": 6,
+    "reference_only": 1613,
+    "mcnemar_z": 39.938564618579676,
+    "mcnemar_p_two_sided": 0.0
+  },
+  "ensemble_diag_vs_r4": {
+    "n": 2000,
+    "cand_acc": 0.827,
+    "ref_acc": 0.816,
+    "acc_diff_pp": 1.0999999999999999,
+    "paired_se_pp": 0.5191625611332555,
+    "ci95_pp": [
+      0.08244138017881927,
+      2.1175586198211804
+    ],
+    "candidate_only": 65,
+    "reference_only": 43,
+    "mcnemar_z": 2.116950987028628,
+    "mcnemar_p_two_sided": 0.034264007734869165
+  },
+  "int_buffer_mismatch_keys": [
+    "m.stem.1.num_batches_tracked",
+    "m.layers.0.bn1.num_batches_tracked",
+    "m.layers.0.bn2.num_batches_tracked",
+    "m.layers.1.bn1.num_batches_tracked",
+    "m.layers.1.bn2.num_batches_tracked",
+    "m.layers.2.bn1.num_batches_tracked",
+    "m.layers.2.bn2.num_batches_tracked",
+    "m.layers.2.shortcut.1.num_batches_tracked",
+    "m.layers.3.bn1.num_batches_tracked",
+    "m.layers.3.bn2.num_batches_tracked",
+    "m.layers.4.bn1.num_batches_tracked",
+    "m.layers.4.bn2.num_batches_tracked",
+    "m.layers.4.shortcut.1.num_batches_tracked",
+    "m.layers.5.bn1.num_batches_tracked",
+    "m.layers.5.bn2.num_batches_tracked",
+    "m.layers.6.bn1.num_batches_tracked",
+    "m.layers.6.bn2.num_batches_tracked",
+    "m.layers.6.shortcut.1.num_batches_tracked",
+    "m.layers.7.bn1.num_batches_tracked",
+    "m.layers.7.bn2.num_batches_tracked"
+  ],
+  "soup_max_abs_param_diff_from_r4": 0.507216215133667,
+  "export_max_diff": 0.0,
+  "soup_sha256": "ee30fa977b4cea19c6038c4803fc1744ec9d67cecc9f705f34cc7e51db9e3370",
+  "component_sha256": {
+    "r4": "208f96d13d70b07bbc5deb626c2b6405bfbb61abbaa22f518e6c7470a2589e50",
+    "r5": "3922ddea6759b5c5a3d7f65f659da54b00bb6b02d8243a2ab5b4a3396c4af998",
+    "r6": "2b5bcb99d71ab795f308ad167858d8eef65fe1db977fbefe6154c514a5831ea9"
+  },
+  "params": 11396372,
+  "state_dict_numel_total": 11405998,
+  "model_bytes": 45786220,
+  "model_mib": 43.66514205932617,
+  "tta": "inherited horizontal-flip TTA inside TorchScript",
+  "selection_rule": "registered soup>=r4 deploy soup else fallback r4; fallback r4 was rejected as already evaluated, so this repaired run always exports the registered soup candidate for scoring; host auto-lock keeps the best prior score if soup is lower",
+  "training_data": "none; offline weight-space averaging only; 2000 internal val untouched by gradients"
+}

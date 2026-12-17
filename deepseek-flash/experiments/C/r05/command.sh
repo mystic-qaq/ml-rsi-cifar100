@@ -1,0 +1,1 @@
+python -u src/train.py --out-dir /out --epochs 800 --width 64 --blocks 2 --val-per-class 20 --eval-every 1000 --select acc --tta 1 --seed 0 --split-seed 0 --amp 1 --channels-last 1

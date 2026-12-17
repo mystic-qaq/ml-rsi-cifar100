@@ -1,0 +1,31 @@
+{
+  "round": 9,
+  "kind": "three_model_equal_logit_flip_tta_ensemble",
+  "formula": "final=(2/3)*R7_AB(x)+(1/3)*0.5*(R3(x)+R3(flip(x))) equal 1/3 model-level flip-TTA logit average of w64+w48+w36",
+  "members": {
+    "A": "R4 SE-ResNet w64 11.4M seed0 split0 350ep outer0.8058",
+    "B": "R7 second member SE-ResNet w48 ~6.5M seed1 split0 350ep",
+    "C": "R3 SE-ResNet w36 3.62M seed0 split0 500ep outer0.7728"
+  },
+  "model_weights": {
+    "A": 0.3333333333333333,
+    "B": 0.3333333333333333,
+    "C": 0.3333333333333333
+  },
+  "source_modules": {
+    "ab": "/workspace/runs/r7/model.ts",
+    "c": "/workspace/runs/r3/model.ts"
+  },
+  "export_mode": "trace+freeze",
+  "size_mb": 81.83,
+  "export_max_diff": 0.0,
+  "export_seconds": 5.09,
+  "internal_val": {
+    "n": 2000,
+    "device": "cuda:0",
+    "acc_3way_equal_flip_tta": 0.8195,
+    "acc_ab_w64_w48_flip_tta": 0.8185,
+    "acc_c_w36_flip_tta": 0.7875,
+    "ts_vs_py_max_diff": 0.0003342628479003906
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "change": "将 SmallCNN 替换为残差 CNN（ResNetCIFAR width=48，约 6.32M 参数），配合标准 CIFAR 训练配方：SGD-Nesterov(lr 0.1, momentum 0.9, wd 5e-4)、5 epoch 线性 warmup + 余弦退火、label smoothing 0.1、随机裁剪+水平翻转+cutout(8, p=0.5)、EMA(0.999)，并在内部验证集上按 EMA 验证 loss 选最优 checkpoint。",
+  "why": "起点 SmallCNN 仅 1.20M 参数、40 epochs、验证 0.6160，容量和训练配方都明显不足；CIFAR-100 上 6M 级残差网络配合长余弦训练、cutout、label smoothing 和 EMA 通常显著优于该基线。该候选已在准备阶段通过前向、增强、EMA、数值与 TorchScript 导出冒烟测试（冻结/优化后重载输出一致），本轮用 150 epochs、每 1000 步内部验证 loss 选型来检验容量与训练配方假设。",
+  "split": "每类留 20 张（2000 张）作内部验证，其余 43000 张训练，划分种子 0",
+  "selection": "每 1000 步在内部验证集评估 EMA 权重，取验证 loss 最低的检查点导出 TorchScript",
+  "epochs": 150,
+  "seed": 0
+}

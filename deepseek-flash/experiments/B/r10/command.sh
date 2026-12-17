@@ -1,0 +1,1 @@
+cd /workspace && python -u src/r10_run.py --out-dir /out

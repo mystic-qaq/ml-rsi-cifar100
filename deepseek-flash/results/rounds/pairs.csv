@@ -1,0 +1,2 @@
+﻿model,B_rounds,C_rounds,B_calls,C_calls,B_gpu_s,C_gpu_s,B_gain_pp,C_gain_pp,extra_gain_pp,start_gap_pp,test_C_minus_B_pp
+DeepSeek-Flash,10,10,391,278,14462.467,22149.7,1.06,1.86,0.8,0.14,0.8

@@ -1,0 +1,20 @@
+{
+  "epochs": 250,
+  "total_steps": 42000,
+  "steps_per_epoch": 168,
+  "internal_checks": 84,
+  "selected_step": 42000,
+  "selected_epoch": 250,
+  "selected_time_s": 1205.5,
+  "val_loss": 0.98006,
+  "val_acc": 0.7755,
+  "ts_val_acc": 0.776,
+  "params": 3622382,
+  "train_n": 43000,
+  "val_n": 2000,
+  "seconds": 1215.3,
+  "mixup_alpha": 0.2,
+  "cutmix_alpha": 1.0,
+  "mix_prob": 0.9,
+  "mix_switch_prob": 0.5
+}

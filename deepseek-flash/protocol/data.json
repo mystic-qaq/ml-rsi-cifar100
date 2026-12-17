@@ -1,0 +1,15 @@
+{
+  "source": {
+    "data/train.npz": "649d515e658dec1705b261ceeef00bcc793ea9b01fbce4f4d2b7fd241f2d7fde",
+    "data/val.npz": "79e3ede924d43ff5fc05684a0885b2b890d959e8f8833d36ed15dbd2100124e3",
+    "data/classes.json": "0c4c3db7475a9a52b8e39cc0a2d3bf50e45f872ef873cb28339d50d7eda71466"
+  },
+  "train": 45000,
+  "validation": 5000,
+  "test": 10000,
+  "split_seed": 20261215,
+  "train_unique_images": 44990,
+  "validation_without_train_overlap": 4996,
+  "initial_prompt_sha256": "94fa21bc8d7520900d91639ecbe4820d2353fd088254a0fb9a7c32195727496c",
+  "code_sha256": "47cc740c61468dddc6f9b5d5ae51f40215a52058950a3b8d2c083ad150f6b667"
+}

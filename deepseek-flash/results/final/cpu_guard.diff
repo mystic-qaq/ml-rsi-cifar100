@@ -1,0 +1,11 @@
+--- original/run_eval.py
++++ course07/run_eval.py
+@@ -89,7 +89,7 @@
+             os.setsid()
+             try:
+                 import resource
+-                resource.setrlimit(resource.RLIMIT_CPU, (300, 300))
++                resource.setrlimit(resource.RLIMIT_CPU, (4800, 4800))
+                 resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024 ** 3, 2 * 1024 ** 3))
+             except Exception:
+                 pass

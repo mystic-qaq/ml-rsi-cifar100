@@ -1,0 +1,35 @@
+{
+  "epochs": 12,
+  "planned_epochs": 12,
+  "internal_checks": 0,
+  "optimizer_steps": 4212,
+  "selected_step": 4212,
+  "selected_epoch": 12,
+  "params": 11396372,
+  "init_from": "runs/r4/model.ts",
+  "train_loss_last": 0.8347,
+  "train_acc_last": 0.9844,
+  "export_max_diff": 0.0,
+  "tta": {
+    "evaluated": false,
+    "used": true,
+    "note": "horizontal flip TTA fixed inside exported TorchScript"
+  },
+  "selection_rule": "full 45k training pool, no holdout; fixed final-epoch EMA weights",
+  "config": {
+    "epochs": 12,
+    "batch_size": 128,
+    "lr": 0.02,
+    "wd": 0.0005,
+    "warmup_epochs": 2,
+    "mix_prob": 0.4,
+    "mixup_alpha": 0.8,
+    "cutmix_alpha": 1.0,
+    "label_smoothing": 0.1,
+    "ema_decay": 0.999,
+    "seed": 0,
+    "width": 64,
+    "blocks": 2,
+    "dropout": 0.0
+  }
+}

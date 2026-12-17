@@ -1,0 +1,10 @@
+{
+  "A": {
+    "score": 0.6201,
+    "correct": 6201,
+    "total": 10000,
+    "inference_s": 4.73,
+    "timestamp": "2026-12-17T20:16:13+0800",
+    "sha256": "3860dae360cdd31502c3992d687d4f79afc9650f8c7c93e32ac8e874921d9df2"
+  }
+}

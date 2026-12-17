@@ -1,0 +1,9 @@
+{
+  "round": 4,
+  "change": "R4候选：模型只改宽度，把SE-ResNet从width36扩到width64（基本块仍[2,2,2,2]，参数3.62M→11.40M，SE-ResNet18规模）；其余配方与R3完全相同（SGD lr0.2 nesterov wd5e-4、LS0.1、warmup5轮、Mixup α0.2/CutMix α1.0 mix_prob0.9、pad4随机裁剪+hflip0.5+cutout8、batch256、AMP），单周期cosine 350轮=58800步，每500步在同一2000张内部验证上按val loss选最优checkpoint，导出BN融合+内置归一化的TorchScript到/out/model.ts",
+  "why": "R2(250轮,外层0.7714)与R3(500轮,外层0.7728)几乎无差别(+0.14pt)，且R3最佳点落在lr已趋0的epoch474，说明w36容量下训练步数已饱和，瓶颈不是训练预算；R1又证明同配方能把训练集拟合到0.9956，即正则有效但模型表达力偏小。CIFAR-100上ResNet-18尺度(约11M)配mixup+custcut+cosine通常比3.6M小模型高约1.5~2.5pt，故扩大宽度是单变量、可检验的容量假设。已实测w64(11.4M) CPU 4线程10k推理约125s(<300s)，模型约45MB(<300MiB)，GPU按w36的30ms/步与算力估算约50ms/步×58800步≈50分钟，预算与R3相当",
+  "split": "每类留20张共2000张内部验证(划分种子0)，其余43000张训练（与R1-R3完全一致）",
+  "selection": "每500步在同一2000张内部验证上按val loss最低选checkpoint，导出融合BN+内置归一化的TorchScript到/out/model.ts",
+  "epochs": 350,
+  "seed": 0
+}

@@ -1,0 +1,1 @@
+python -u src/tta_r6_final.py --out /out/model.ts --val-per-class 20 --split-seed 0

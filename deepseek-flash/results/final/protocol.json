@@ -1,0 +1,17 @@
+{
+  "batch": "course07",
+  "runner_sha256": "7294e1bf4e747e033a7b01a88a3acab425ad2d7cb15364aa8e287e1651f902dd",
+  "effective_runner_sha256": "901f2bc4031ffa3d43a1bfd6901ffcec361d0a77f9ca6f56dfe86840ee7466f1",
+  "worker_sha256": "9b17a79d832e7536011c62e78ae1fb78047a88d98ed229866b3fde797b28552a",
+  "wall_seconds": 300,
+  "threads": 16,
+  "cpu_seconds": 4800,
+  "previous_cpu_seconds": 300,
+  "selection_sha256": "b939bf0f97300e6d788ead0a06f2227b322623b919dc9e1aa9c73c47aa976e2a",
+  "protocol_sha256": "47cc740c61468dddc6f9b5d5ae51f40215a52058950a3b8d2c083ad150f6b667",
+  "script_sha256": "3e8b5f97d18c25617f60af6c15775eacf9e01abd68ec27e37976e6a7e989b77b",
+  "batch_size": 512,
+  "images": 10000,
+  "metric": "top-1",
+  "model": "DeepSeek-Flash (Qoder CN CLI)"
+}
