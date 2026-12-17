@@ -1,21 +1,17 @@
 # CIFAR-100 模型改进实验
 
-**一次结构化反思，能否让智能体在余下五轮做出更有效的改进？** 本批实验让两个独立运行的 GPT-6.3-Astra（Max）从同一个 SmallCNN 出发，各提交 10 次外层评测。只有 C 组在第 5 轮评分后收到反思指令，写下并在后五轮使用同一份 [Skill](experiments/C/reflection.md)。
+**同一模型的智能体在第 5 轮后写下一份反思 Skill，接下来五轮能否做出更有效的改进？** 仓库记录了两批 CIFAR-100 实验：[GPT-6.3-Astra（course06）](docs/method.md) 和 [DeepSeek-Flash（course07）](deepseek-flash/README.md)。每批 B/C 各自从同一个 SmallCNN 出发，各提交 10 次外层评测；只有 C 在第 5 轮评分后收到反思指令，并在后五轮复用同一份 Skill（[GPT](experiments/C/reflection.md) · [DeepSeek](deepseek-flash/experiments/C/reflection.md)）。每组按外层验证最高分锁定候选，再统一做隐藏测试；同分时取更早的轮次。
 
-[逐轮方案与源码](experiments/README.md) · [实验设计与异常处理](docs/method.md) · [离线复核](docs/reproduce.md) · [三组结果表](results/final/三组隐藏测试.csv)
-
-## 第二批次：Qoder CN DeepSeek-Flash（course07）
-
-在同一 V4.1 代码版本（`47cc740c…`）、同一数据/基线/初始提示（`94fa21bc…`）与同一 10 次外层评测协议下，新增一组由 **Qoder CN CLI 调用的 DeepSeek-Flash**（`--reasoning-effort max`，与 GPT 的 max 对齐）B/C 配对实验。全部材料（20 轮源码快照与逐轮计划/回执、隐藏测试回执、客户端差异、运行期空转看护变更与异常说明）见 **[deepseek-flash/](deepseek-flash/README.md)**。
+## 两批结果速览
 
 | 模型批次 | B 隐藏测试 | C 隐藏测试 | C − B | B / C 最佳外层验证 |
 |:---|---:|---:|---:|---:|
-| [GPT-6.3-Astra（Max，course06）](#隐藏测试结果) | 85.44% | 85.51% | +0.07 个百分点（+7 张） | 85.64% / 85.02% |
+| [GPT-6.3-Astra（Max，course06）](results/final/test_results.json) | 85.44% | 85.51% | +0.07 个百分点（+7 张） | 85.64% / 85.02% |
 | [Qoder CN DeepSeek-Flash（Max，course07）](deepseek-flash/README.md) | **82.16%** | **82.96%** | **+0.80 个百分点（+80 张）** | 82.58% / 83.52% |
 
-- 两个模型批次中 C 的隐藏测试分数都略高于 B；DeepSeek-Flash 批次 C−B 更大（+0.80pp）但整体比 GPT 低约 2.5–3.3 个百分点。
-- 每模型仅一对独立运行，且两个批次的**本地客户端入口不同**（Codex CLI vs Qoder CN CLI + loopback shim、系统提示与用量口径不同）；跨模型差异只能作描述性对照，详见 [deepseek-flash/docs/method.md](deepseek-flash/docs/method.md)。
-- 离线复核：`python -I -B -X utf8 tools/verify.py`（course06）与 `python -I -B -X utf8 tools/verify_deepseek.py`（course07）。
+两批的 C 在隐藏测试中都略高于 B，但 GPT 批次的外层验证是 B 更高。每批只有一对独立运行，实际调用与算力投入不同，不能据此认定反思有稳定收益。两批共用数据、初始提示和评分规则，但客户端、系统提示及用量口径不同，分数也不能直接当作模型能力的对照。详见[设计与运行差异](deepseek-flash/docs/method.md)。
+
+**复核入口：** [GPT 逐轮记录](experiments/README.md) · [DeepSeek 逐轮记录](deepseek-flash/experiments/README.md) · [离线复核与重跑条件](docs/reproduce.md)
 
 ## GPT-6.3-Astra 批次（course06）隐藏测试结果
 
